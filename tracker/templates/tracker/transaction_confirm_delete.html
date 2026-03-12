@@ -1,0 +1,20 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-card">
+        <p class="eyebrow">Delete Confirmation</p>
+        <h2>Delete Transaction</h2>
+        <p class="confirm-text">
+            Are you sure you want to delete <strong>{{ transaction.description }}</strong>?
+        </p>
+        <p class="danger-note">This action cannot be undone.</p>
+
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button class="button button-danger" type="submit">Yes, Delete</button>
+            <a class="button button-ghost" href="{% url 'dashboard' %}">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

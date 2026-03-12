@@ -1,0 +1,50 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-layout">
+        <aside class="info-panel">
+            <p class="eyebrow">Transaction Editor</p>
+            <h2>{{ page_title }}</h2>
+            <p class="hero-text">
+                Keep your records consistent with clear descriptions, accurate amounts, and the correct date.
+            </p>
+            <ul class="info-points">
+                <li>Use income for money received.</li>
+                <li>Use expense for money spent.</li>
+                <li>Every update instantly affects your dashboard totals.</li>
+            </ul>
+            <a class="button button-secondary" href="{% url 'dashboard' %}">Back to Dashboard</a>
+        </aside>
+
+        <div class="form-card">
+            <div class="section-header">
+                <h2>{{ page_title }}</h2>
+                <p class="section-subtitle">Fill in the details below.</p>
+            </div>
+
+            <form method="post" class="transaction-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="field-help">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="field-error">{{ field.errors|join:", " }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">{{ button_text }}</button>
+                    <a class="button button-ghost" href="{% url 'dashboard' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
